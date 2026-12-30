@@ -6,26 +6,54 @@ A simple Python script that converts CSV flashcard files into `.apkg` decks read
 
 ```text
 TextToAnki/
+├── .venv/                   # local virtual environment (gitignored)
 ├── src/
 │   └── csv_to_apkg.py       # conversion script
-└── docs/
-    ├── csv/                 # input .csv files
-    └── apkg/                # generated .apkg decks
+├── docs/
+│   ├── csv/                 # input .csv files
+│   └── apkg/                # generated .apkg decks
+└── requirements.txt         # Python dependencies
 ```
 
-## Requirements & Installation
+## Requirements & Setup
 
 - Python 3.8+
 - `genanki`
 
+Create a local virtual environment and install dependencies from `requirements.txt` (one-time setup):
+
+```powershell
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+*(If `python` triggers the Microsoft Store alias on Windows, replace `python` in the first command with the full path to your Python executable, e.g. `C:\Users\<user>\AppData\Local\Python\bin\python.exe`.)*
+
 ```bash
-pip install genanki
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Usage
 
 1. Place your source `.csv` file into the `docs/csv/` directory.
-2. Run the script with the CSV filename as an argument:
+2. Activate the virtual environment from the project root:
+
+```powershell
+# Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+```
+
+3. Run the script with the CSV filename as an argument:
 
 ```bash
 python src/csv_to_apkg.py isa_2026_anki_karticky.csv
@@ -35,6 +63,12 @@ The `.csv` extension is optional:
 
 ```bash
 python src/csv_to_apkg.py isa_2026_anki_karticky
+```
+
+4. When you're done, you can exit the virtual environment with:
+
+```bash
+deactivate
 ```
 
 The script generates the deck at `docs/apkg/<filename>.apkg`, which you can open or import in Anki (**File → Import**).
