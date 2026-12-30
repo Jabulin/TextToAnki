@@ -1,0 +1,9 @@
+# Flashcard data and generated decks
+*.csv
+*.apkg
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

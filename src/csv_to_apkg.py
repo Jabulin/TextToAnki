@@ -30,7 +30,7 @@ def csv_to_apkg(csv_filename: str) -> Path:
 
     csv_path = CSV_DIR / filename
     if not csv_path.is_file():
-        raise FileNotFoundError(f"Soubor nenalezen: {csv_path}")
+        raise FileNotFoundError(f"File not found: {csv_path}")
 
     deck_name = csv_path.stem
     deck_id = (1 << 30) | (zlib.crc32(deck_name.encode("utf-8")) & 0x3FFFFFFF)
@@ -54,8 +54,8 @@ def csv_to_apkg(csv_filename: str) -> Path:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print(f"Použití: python {Path(sys.argv[0]).name} <nazev_souboru.csv>")
+        print(f"Usage: python {Path(sys.argv[0]).name} <filename.csv>")
         sys.exit(1)
 
     output = csv_to_apkg(sys.argv[1])
-    print(f"Vytvořeno: {output}")
+    print(f"Created: {output}")

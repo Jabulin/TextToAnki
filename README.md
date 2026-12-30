@@ -1,61 +1,61 @@
 # TextToAnki
 
-Jednoduchý Python skript pro převod CSV souborů s kartičkami do balíčků `.apkg`, které lze přímo importovat do aplikace Anki.
+A simple Python script that converts CSV flashcard files into `.apkg` decks ready to import directly into Anki.
 
-## Struktura projektu
+## Project Structure
 
 ```text
 TextToAnki/
 ├── src/
-│   └── csv_to_apkg.py       # převodní skript
+│   └── csv_to_apkg.py       # conversion script
 └── docs/
-    ├── csv/                 # vstupní .csv soubory
-    └── apkg/                # vygenerované .apkg balíčky
+    ├── csv/                 # input .csv files
+    └── apkg/                # generated .apkg decks
 ```
 
-## Požadavky a instalace
+## Requirements & Installation
 
 - Python 3.8+
-- Knihovna `genanki`
+- `genanki`
 
 ```bash
 pip install genanki
 ```
 
-## Použití
+## Usage
 
-1. Umístěte zdrojový `.csv` soubor do složky `docs/csv/`.
-2. Spusťte skript s názvem tohoto souboru jako argumentem:
+1. Place your source `.csv` file into the `docs/csv/` directory.
+2. Run the script with the CSV filename as an argument:
 
 ```bash
 python src/csv_to_apkg.py isa_2026_anki_karticky.csv
 ```
 
-Příponu `.csv` lze vynechat:
+The `.csv` extension is optional:
 
 ```bash
 python src/csv_to_apkg.py isa_2026_anki_karticky
 ```
 
-Skript vygeneruje výsledný balíček do `docs/apkg/<nazev>.apkg`, který stačí otevřít nebo importovat v Anki (**Soubor → Importovat**).
+The script generates the deck at `docs/apkg/<filename>.apkg`, which you can open or import in Anki (**File → Import**).
 
-## Očekávaný formát CSV
+## Expected CSV Format
 
-Soubor musí být v kódování **UTF-8** (podporován je i UTF-8 s BOM), oddělený čárkami, s hlavičkou obsahující sloupce:
+The CSV file must be **UTF-8** encoded (UTF-8 with BOM is also supported), comma-separated, with a header row containing:
 
-- `Front` – přední strana kartičky (otázka)
-- `Back` – zadní strana kartičky (odpověď)
-- `Tags` *(volitelný)* – štítky oddělené mezerou (podporuje hierarchické štítky s `::`)
+- `Front` – front side of the card (question)
+- `Back` – back side of the card (answer)
+- `Tags` *(optional)* – space-separated tags (supports hierarchical tags using `::`)
 
-Příklad:
+Example:
 
 ```csv
 Front,Back,Tags
-ARP (Address Resolution Protocol),"Překládá IPv4 adresu na MAC adresu v lokální síti.",ISA::01_Architektura typ::nazev_na_popis
-"Co je to DNS?","Distribuovaný hierarchický jmenný systém pro překlad domén na IP adresy.",ISA::05_DNS
+ARP (Address Resolution Protocol),"Resolves an IPv4 address to a MAC address on a local network.",ISA::01_Architecture type::term_to_def
+"What is DNS?","A distributed hierarchical naming system that resolves domain names to IP addresses.",ISA::05_DNS
 ```
 
-## Poznámky
+## Notes
 
-- **Název balíčku** v Anki se automaticky odvodí z názvu CSV souboru (bez přípony).
-- **Opakovaný import:** ID balíčku se počítá deterministicky z jeho názvu, takže při úpravě CSV a novém vygenerování `.apkg` se balíček v Anki aktualizuje místo vytváření duplicit.
+- **Deck name:** Derived automatically from the CSV filename (without extension).
+- **Safe re-imports:** The deck ID is computed deterministically from the deck name, so updating a CSV and regenerating its `.apkg` updates the existing deck in Anki instead of creating duplicates.
